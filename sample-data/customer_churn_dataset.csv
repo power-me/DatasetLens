@@ -1,0 +1,49 @@
+CustomerID,Age,AnnualIncome,CreditScore,TenureMonths,ContractType,PaymentMethod,TotalCharges,Churned
+CUST-1001,34,68000,720,24,One-Year,Electronic Check,2150.50,No
+CUST-1002,45,115000,790,48,Two-Year,Bank Transfer,4890.00,No
+CUST-1003,23,32000,610,6,Month-to-Month,Electronic Check,450.25,Yes
+CUST-1004,52,,680,36,One-Year,Credit Card,3120.00,No
+CUST-1005,29,54000,710,12,Month-to-Month,Electronic Check,890.40,No
+CUST-1006,61,142000,810,60,Two-Year,Bank Transfer,7650.00,No
+CUST-1007,38,49000,590,8,Month-to-Month,,620.10,Yes
+CUST-1008,41,87000,,18,One-Year,Credit Card,1540.80,No
+CUST-1009,28,41000,660,14,Month-to-Month,Electronic Check,1100.00,No
+CUST-1010,50,98000,740,42,Two-Year,Bank Transfer,4200.50,No
+CUST-1011,33,62000,705,22,One-Year,Credit Card,1980.20,No
+CUST-1012,58,165000,830,58,Two-Year,Bank Transfer,8120.00,No
+CUST-1013,22,28000,580,3,Month-to-Month,Electronic Check,290.00,Yes
+CUST-1014,47,,760,30,One-Year,Credit Card,2740.00,No
+CUST-1015,36,73000,695,19,Month-to-Month,Electronic Check,1450.60,No
+CUST-1016,64,185000,840,65,Two-Year,Bank Transfer,9200.00,No
+CUST-1017,31,51000,630,9,Month-to-Month,,780.25,No
+CUST-1018,43,89000,750,28,One-Year,Credit Card,2600.00,No
+CUST-1019,25,36000,620,7,Month-to-Month,Electronic Check,540.90,Yes
+CUST-1020,53,105000,770,45,Two-Year,Bank Transfer,4950.00,No
+CUST-1003,23,32000,610,6,Month-to-Month,Electronic Check,450.25,Yes
+CUST-1021,39,78000,715,26,One-Year,Credit Card,2350.10,No
+CUST-1022,48,122000,785,50,Two-Year,Bank Transfer,5600.00,No
+CUST-1023,26,38000,640,11,Month-to-Month,Electronic Check,820.00,No
+CUST-1024,55,134000,,52,Two-Year,Credit Card,6100.40,No
+CUST-1025,32,59000,690,16,Month-to-Month,Electronic Check,1240.00,No
+CUST-1026,60,175000,825,62,Two-Year,Bank Transfer,8800.00,No
+CUST-1027,37,64000,670,15,One-Year,,1320.50,No
+CUST-1028,42,91000,745,32,One-Year,Credit Card,2950.00,No
+CUST-1029,27,43000,655,13,Month-to-Month,Electronic Check,980.30,No
+CUST-1030,51,110000,780,47,Two-Year,Bank Transfer,5200.00,No
+CUST-1031,35,71000,710,21,One-Year,Credit Card,1890.00,No
+CUST-1032,57,155000,815,55,Two-Year,Bank Transfer,7400.00,No
+CUST-1033,24,31000,605,5,Month-to-Month,Electronic Check,410.00,Yes
+CUST-1034,46,,755,29,One-Year,Credit Card,2520.80,No
+CUST-1035,30,56000,685,17,Month-to-Month,Electronic Check,1310.00,No
+CUST-1036,63,195000,845,68,Two-Year,Bank Transfer,9800.00,No
+CUST-1010,50,98000,740,42,Two-Year,Bank Transfer,4200.50,No
+CUST-1037,40,82000,725,25,One-Year,Credit Card,2210.00,No
+CUST-1038,49,128000,795,51,Two-Year,Bank Transfer,5850.00,No
+CUST-1039,28,45000,665,14,Month-to-Month,Electronic Check,1050.00,No
+CUST-1040,54,140000,805,54,Two-Year,Credit Card,6400.00,No
+CUST-1041,33,65000,700,20,One-Year,Credit Card,1780.00,No
+CUST-1042,59,168000,820,59,Two-Year,Bank Transfer,8250.00,No
+CUST-1043,21,26000,570,2,Month-to-Month,Electronic Check,190.00,Yes
+CUST-1044,44,94000,,31,One-Year,Credit Card,2800.00,No
+CUST-1045,36,75000,720,23,Month-to-Month,,1650.00,No
+CUST-1003,23,32000,610,6,Month-to-Month,Electronic Check,450.25,Yes

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Upload, Wand2, Download } from 'lucide-react';
+import { Menu, Upload, Wand2, Download, Crown } from 'lucide-react';
 import { NavTab } from './Sidebar';
 import { DatasetState } from '../../types/dataset';
 import { exportToCSV } from '../../utils/csvExporter';
@@ -45,6 +45,16 @@ export const Header: React.FC<HeaderProps> = ({
           title: 'Interactive Data Cleaning Studio',
           subtitle: 'Filter columns, remove duplicates, impute missing values, and export clean CSV'
         };
+      case 'subscription':
+        return {
+          title: 'Pro Upgrade & Subscription Cart',
+          subtitle: 'Dummy Node.js subscription cart to test Pro upgrades and promo codes'
+        };
+      case 'admin':
+        return {
+          title: 'Admin Console & User Directory',
+          subtitle: 'Inspect sample user accounts, subscription tiers, and simulated orders'
+        };
     }
   };
 
@@ -71,6 +81,16 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="flex items-center gap-3">
+        {activeTab !== 'subscription' && (
+          <button
+            onClick={() => onTabChange('subscription')}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 transition"
+          >
+            <Crown className="h-3.5 w-3.5 text-amber-400" />
+            <span className="hidden sm:inline">Upgrade Pro</span>
+          </button>
+        )}
+
         {dataset && activeTab !== 'dashboard' && (
           <button
             onClick={() => onTabChange('dashboard')}

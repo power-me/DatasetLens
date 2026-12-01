@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sidebar, NavTab } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 import { UploadZone } from './components/dashboard/UploadZone';
@@ -7,9 +7,12 @@ import { DataTablePreview } from './components/overview/DataTablePreview';
 import { ColumnAnalysisView } from './components/analysis/ColumnAnalysisView';
 import { MLRecommendationsView } from './components/ml/MLRecommendationsView';
 import { CleaningStudioView } from './components/cleaning/CleaningStudioView';
+import { SubscriptionCartView } from './components/subscription/SubscriptionCartView';
+import { AdminDashboardView } from './components/admin/AdminDashboardView';
 import { DatasetState } from './types/dataset';
 import { parseCSVFile, parseCSVString } from './utils/csvParser';
 import { SampleDataset } from './utils/sampleDatasets';
+import { apiClient } from './utils/apiClient';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
@@ -17,6 +20,20 @@ export function App() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isOpenMobile, setIsOpenMobile] = useState<boolean>(false);
+  const [cartCount, setCartCount] = useState<number>(0);
+  const [usersCount, setUsersCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    // Opportunistically fetch backend badge counts when Node.js server is running
+    Promise.all([apiClient.getCart(), apiClient.listUsers()])
+      .then(([cartData, usersData]) => {
+        setCartCount(cartData.items.length);
+        setUsersCount(usersData.length);
+      })
+      .catch(() => {
+        // Backend offline on startup; handled cleanly in Subscription & Admin tabs
+      });
+  }, []);
 
   const handleFileSelected = async (file: File) => {
     setIsLoading(true);
@@ -78,6 +95,8 @@ export function App() {
         onReset={handleReset}
         isOpenMobile={isOpenMobile}
         onCloseMobile={() => setIsOpenMobile(false)}
+        cartCount={cartCount}
+        usersCount={usersCount}
       />
 
       {/* Main Content Area */}
@@ -129,6 +148,20 @@ export function App() {
             <CleaningStudioView
               dataset={dataset}
               onDatasetUpdated={handleDatasetUpdated}
+            />
+          )}
+
+          {activeTab === 'subscription' && (
+            <SubscriptionCartView
+              onNavigateToAdmin={() => setActiveTab('admin')}
+              onCartUpdated={(c) => setCartCount(c.items.length)}
+            />
+          )}
+
+          {activeTab === 'admin' && (
+            <AdminDashboardView
+              onNavigateToSubscription={() => setActiveTab('subscription')}
+              onUsersCountChanged={(count) => setUsersCount(count)}
             />
           )}
         </main>

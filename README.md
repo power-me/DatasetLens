@@ -49,18 +49,25 @@ Deterministic diagnostic recommendations tailored for machine learning pipelines
 - **In-App Refresh**: Instantly apply transformations to re-evaluate the dataset health score.
 - **Cleaned CSV Export**: Download the cleansed dataset with a single click.
 
+### 6. Node.js Backend: Subscription Cart & Admin Console (In-Memory)
+- **Upgrade to Pro (Dummy Subscription Cart)**:
+  - Switch between sample user accounts, select Monthly or Annual plans (`Starter`, `DatasetLens Pro`, `Team & Enterprise`), add ML add-ons, apply dummy promo codes (`PRO20`, `DATALENS50`, `STUDENT30`), and complete simulated checkouts.
+- **Admin Console**:
+  - View simulated SaaS KPIs (sample user counts, conversion rate, MRR, and checkout orders), create/update/delete sample users, and inspect the dummy order ledger.
+  - Backed by a zero-dependency **pure Node.js HTTP REST API** (`server/`) using an in-memory store (no database required).
+
 ---
 
 ## 🛠️ Technology Stack
 
 | Layer | Technology |
 |---|---|
-| **Framework** | React 18 + Vite |
-| **Language** | TypeScript (Strict mode) |
+| **Frontend** | React 18 + Vite + TypeScript (Strict mode) |
 | **Styling** | Tailwind CSS (Dark Navy & Purple SaaS aesthetic) |
 | **Charts** | Recharts (Responsive SVG histograms & frequency charts) |
 | **CSV Parsing & Export** | PapaParse |
 | **Icons** | Lucide React |
+| **Backend API** | Pure Node.js (`node:http`, ESM, In-Memory Store — no DB) |
 
 ---
 
@@ -72,8 +79,23 @@ DatasetLens/
 │   ├── customer_churn_dataset.csv
 │   ├── housing_market_data.csv
 │   └── medical_patient_vitals.csv
+├── scripts/
+│   └── dev.js                       # Runs Node.js backend + Vite dev server together
+├── server/                          # Pure Node.js REST API (In-Memory Store, no DB)
+│   ├── controllers/
+│   │   ├── adminController.js       # Admin KPIs, sample user CRUD, orders ledger
+│   │   └── subscriptionController.js# Plans, cart, promo codes, dummy checkout
+│   ├── data/
+│   │   └── store.js                 # Sample users, plans, add-ons, cart & orders state
+│   ├── routes/
+│   │   └── router.js                # REST API route dispatcher
+│   ├── utils/
+│   │   └── httpHelpers.js           # CORS, JSON response, and body parser helpers
+│   └── index.js                     # Node.js HTTP server entrypoint (port 4000)
 ├── src/
 │   ├── components/
+│   │   ├── admin/                  # Admin console & sample user management
+│   │   │   └── AdminDashboardView.tsx
 │   │   ├── analysis/               # Column analysis, histograms, and frequency charts
 │   │   │   └── ColumnAnalysisView.tsx
 │   │   ├── cleaning/               # Cleaning studio, deduplication, imputation
@@ -85,12 +107,16 @@ DatasetLens/
 │   │   │   └── Sidebar.tsx
 │   │   ├── ml/                     # ML recommendations advisory and code snippets
 │   │   │   └── MLRecommendationsView.tsx
-│   │   └── overview/               # Health score, metrics grid, data preview table
-│   │       ├── DataTablePreview.tsx
-│   │       └── MetricsGrid.tsx
+│   │   ├── overview/               # Health score, metrics grid, data preview table
+│   │   │   ├── DataTablePreview.tsx
+│   │   │   └── MetricsGrid.tsx
+│   │   └── subscription/           # Upgrade to Pro plans & dummy shopping cart
+│   │       └── SubscriptionCartView.tsx
 │   ├── types/
+│   │   ├── backend.ts              # Types for users, plans, cart, orders & admin stats
 │   │   └── dataset.ts              # TypeScript definitions for metrics, state, and recs
 │   ├── utils/
+│   │   ├── apiClient.ts            # Typed frontend client for Node.js backend API
 │   │   ├── csvExporter.ts          # PapaParse CSV export utility
 │   │   ├── csvParser.ts            # CSV parsing and error handling
 │   │   ├── dataCleaner.ts          # Deduplication and imputation engine
@@ -99,13 +125,14 @@ DatasetLens/
 │   │   └── statistics.ts           # Math calculations (mean, median, IQR, histograms)
 │   ├── App.tsx                     # Main layout & state coordinator
 │   ├── index.css                   # Tailwind styles, glassmorphism, scrollbars
-│   └── main.tsx                    # React entry point
+│   ├── main.tsx                    # React entry point
+│   └── vite-env.d.ts               # Vite client environment typings
 ├── index.html                      # HTML template with dark theme metadata
 ├── package.json                    # Dependencies and scripts
 ├── tailwind.config.js              # Custom dark theme color palette
 ├── tsconfig.json                   # TypeScript configuration
 ├── vercel.json                     # Production deployment config
-└── vite.config.ts                  # Vite build configuration with chunk optimization
+└── vite.config.ts                  # Vite build & /api proxy configuration
 ```
 
 ---
@@ -128,10 +155,23 @@ npm install
 
 ### Running Locally
 ```bash
-# Start Vite development server
-npm run dev
+# Run BOTH the Node.js backend (port 4000) and Vite frontend (port 5173)
+npm run dev:full
+
+# Or run them in separate terminals:
+npm run server   # Pure Node.js backend API at http://localhost:4000
+npm run dev      # Vite frontend at http://localhost:5173 (proxies /api -> 4000)
 ```
 Open your browser at `http://localhost:5173` to explore DatasetLens.
+
+### Backend API Endpoints (`http://localhost:4000`)
+- `GET /api/health` — Node.js API health status
+- `GET /api/plans` — Subscription tiers and ML add-ons catalog
+- `GET /api/cart` • `PATCH /api/cart/config` — Fetch or configure active user & billing cycle
+- `POST /api/cart/items` • `PATCH /api/cart/items/:id` • `DELETE /api/cart/items/:id` — Cart item management
+- `POST /api/cart/promo` • `POST /api/cart/checkout` — Promo code validation & simulated upgrade checkout
+- `GET /api/admin/overview` • `GET /api/admin/orders` — Admin SaaS KPIs & order ledger
+- `GET /api/admin/users` • `POST /api/admin/users` • `PATCH /api/admin/users/:id` • `DELETE /api/admin/users/:id` — Sample user management
 
 ### Building for Production
 ```bash

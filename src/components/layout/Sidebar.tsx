@@ -7,11 +7,20 @@ import {
   Wand2,
   FileSpreadsheet,
   Database,
-  RotateCcw
+  RotateCcw,
+  Crown,
+  Shield
 } from 'lucide-react';
 import { DatasetState } from '../../types/dataset';
 
-export type NavTab = 'dashboard' | 'overview' | 'analysis' | 'ml-recommendations' | 'cleaning';
+export type NavTab =
+  | 'dashboard'
+  | 'overview'
+  | 'analysis'
+  | 'ml-recommendations'
+  | 'cleaning'
+  | 'subscription'
+  | 'admin';
 
 interface SidebarProps {
   activeTab: NavTab;
@@ -20,6 +29,8 @@ interface SidebarProps {
   onReset: () => void;
   isOpenMobile: boolean;
   onCloseMobile: () => void;
+  cartCount?: number;
+  usersCount?: number | null;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -28,7 +39,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   dataset,
   onReset,
   isOpenMobile,
-  onCloseMobile
+  onCloseMobile,
+  cartCount = 0,
+  usersCount = null
 }) => {
   const navItems = [
     {
@@ -65,6 +78,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: Wand2,
       badge: null,
       disabled: !dataset
+    }
+  ];
+
+  const platformItems = [
+    {
+      id: 'subscription' as NavTab,
+      label: 'Upgrade to Pro (Cart)',
+      icon: Crown,
+      badge: cartCount > 0 ? `${cartCount}` : null,
+      badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+    },
+    {
+      id: 'admin' as NavTab,
+      label: 'Admin Console',
+      icon: Shield,
+      badge: usersCount !== null ? `${usersCount} users` : null,
+      badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30'
     }
   ];
 
@@ -152,6 +182,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </button>
             );
           })}
+
+          <div className="px-3 pt-5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Account & Backend
+          </div>
+          {platformItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  onTabChange(item.id);
+                  onCloseMobile();
+                }}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                  isActive
+                    ? 'bg-gradient-to-r from-purple-600/20 to-blue-600/10 text-white border border-purple-500/30 shadow-md shadow-purple-950/20'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Icon
+                    className={`h-4 w-4 ${
+                      isActive ? 'text-purple-400' : item.id === 'subscription' ? 'text-amber-400' : 'text-slate-400'
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </div>
+
+                {item.badge !== null && (
+                  <span
+                    className={`text-xs px-2 py-0.5 rounded-full font-mono border ${
+                      item.badgeColor || 'bg-slate-800 text-slate-300 border-slate-700'
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Loaded Dataset Info Card in Sidebar */}
@@ -207,7 +279,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Safe browser note */}
         <div className="p-4 border-t border-slate-800/80 text-[11px] text-slate-500 flex items-center gap-2">
           <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Client-side only • Zero data sent to server</span>
+          <span>Local CSV engine • Node.js API</span>
         </div>
       </aside>
     </>
